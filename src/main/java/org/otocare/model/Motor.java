@@ -1,5 +1,6 @@
 package org.otocare.model;
 
+/** Kendaraan jenis motor; menambah atribut jenis transmisi (Inheritance). */
 public class Motor extends Kendaraan {
     private static final long serialVersionUID = 1L;
     private String jenisTransmisi;

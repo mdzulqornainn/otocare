@@ -11,6 +11,8 @@ public final class Format {
     private static final Locale ID = Locale.forLanguageTag("id-ID");
     private static final DateTimeFormatter TANGGAL = DateTimeFormatter.ofPattern("dd MMM yyyy", ID);
 
+    private static final int HARI_PER_BULAN = 30;
+
     private Format() { }
 
     public static String rupiah(double nilai) {
@@ -33,10 +35,10 @@ public final class Format {
         if (hari == 0) {
             return "Hari ini";
         }
-        if (hari <= 30) {
+        if (hari <= HARI_PER_BULAN) {
             return hari + " hari lagi";
         }
-        return (hari / 30) + " bulan lagi";
+        return (hari / HARI_PER_BULAN) + " bulan lagi";
     }
 
     /** Inisial untuk avatar: "Muhammad Dzulqornain" -> "MD". */

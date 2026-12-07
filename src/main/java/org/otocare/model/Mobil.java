@@ -1,7 +1,12 @@
 package org.otocare.model;
 
+/** Kendaraan jenis mobil; menambah atribut jumlah pintu (Inheritance). */
 public class Mobil extends Kendaraan {
     private static final long serialVersionUID = 1L;
+    /** Jumlah pintu paling sedikit. */
+    public static final int PINTU_MINIMAL = 2;
+    /** Jumlah pintu paling banyak. */
+    public static final int PINTU_MAKSIMAL = 6;
     private int jumlahPintu;
 
     public Mobil(String platNomor, String merk, String pemilik, int jumlahPintu) {
@@ -16,8 +21,8 @@ public class Mobil extends Kendaraan {
 
     public int getJumlahPintu() { return jumlahPintu; }
     public void setJumlahPintu(int jumlahPintu) {
-        if (jumlahPintu < 2 || jumlahPintu > 6) {
-            throw new IllegalArgumentException("Jumlah pintu harus berada pada rentang 2 sampai 6!");
+        if (jumlahPintu < PINTU_MINIMAL || jumlahPintu > PINTU_MAKSIMAL) {
+            throw new IllegalArgumentException("Jumlah pintu harus berada pada rentang " + PINTU_MINIMAL + " sampai " + PINTU_MAKSIMAL + "!");
         }
         this.jumlahPintu = jumlahPintu;
     }

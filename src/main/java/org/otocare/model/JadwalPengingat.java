@@ -60,21 +60,49 @@ public class JadwalPengingat implements Remindable {
 
     /** Sisa hari menuju target (negatif = sudah lewat), null jika tidak ada target tanggal. */
     public Long getSisaHari() {
-        return targetTanggal == null ? null : ChronoUnit.DAYS.between(LocalDate.now(), targetTanggal);
+        return getSisaHari(LocalDate.now());
+    }
+
+    /**
+     * Sisa hari dihitung dari tanggal acuan tertentu (overloading, memudahkan unit test).
+     *
+     * @param hariIni tanggal acuan
+     * @return sisa hari, atau null jika tidak ada target tanggal
+     */
+    public Long getSisaHari(LocalDate hariIni) {
+        return targetTanggal == null ? null : ChronoUnit.DAYS.between(hariIni, targetTanggal);
     }
 
     @Override
     public StatusPengingat cekStatus() {
-        Integer sisaKm = getSisaKm();
-        Long sisaHari = getSisaHari();
+        return cekStatus(LocalDate.now());
+    }
 
-        if ((sisaKm != null && sisaKm < 0) || (sisaHari != null && sisaHari < 0)) {
+    /**
+     * Menentukan status berdasarkan tanggal acuan (Decompose Conditional).
+     *
+     * @param hariIni tanggal acuan
+     * @return status pengingat
+     */
+    public StatusPengingat cekStatus(LocalDate hariIni) {
+        Integer sisaKm = getSisaKm();
+        Long sisaHari = getSisaHari(hariIni);
+        if (sudahLewat(sisaKm, sisaHari)) {
             return StatusPengingat.JATUH_TEMPO;
         }
-        if ((sisaKm != null && sisaKm < BATAS_KM_SEGERA) || (sisaHari != null && sisaHari <= BATAS_HARI_SEGERA)) {
+        if (sudahDekat(sisaKm, sisaHari)) {
             return StatusPengingat.SEGERA_SERVIS;
         }
         return StatusPengingat.AMAN;
+    }
+
+    private static boolean sudahLewat(Integer sisaKm, Long sisaHari) {
+        return (sisaKm != null && sisaKm < 0) || (sisaHari != null && sisaHari < 0);
+    }
+
+    private static boolean sudahDekat(Integer sisaKm, Long sisaHari) {
+        return (sisaKm != null && sisaKm < BATAS_KM_SEGERA)
+                || (sisaHari != null && sisaHari <= BATAS_HARI_SEGERA);
     }
 
     @Override
