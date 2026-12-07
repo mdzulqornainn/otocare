@@ -1,0 +1,8 @@
+LAPORAN PENGELUARAN SERVIS BULANAN - OtoCare
+Pemilik: Hanum
+==============================================
+
+November 2026  (1 servis)  Total: Rp 80.000
+  - 25 Nov 2026 | BE 1234 AFK | Ganti Oli Mesin | Rp 80.000
+
+TOTAL KESELURUHAN: Rp 80.000
