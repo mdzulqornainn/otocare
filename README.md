@@ -205,9 +205,3 @@ Praktik lain yang diterapkan:
 ### Catatan Code Review (rencana pengembangan)
 - `Main.java` dan `HalamanKendaraan.java` masih cukup panjang → akan dipecah menjadi kelas yang lebih kecil.
 
----
-
-## 👤 Pembuat
-
-**Muhammad Dzulqornain**
-Mata Kuliah Pemrograman Berorientasi Objek
